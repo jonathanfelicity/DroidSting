@@ -1,0 +1,25 @@
+# frps — FRP server for lab (run on VPS)
+# Exposes Meterpreter callback port so targets anywhere can connect to your listener via the tunnel.
+
+bindAddr = "0.0.0.0"
+bindPort = 7000
+
+# HTTP/HTTPS vhost (optional; for web proxies)
+vhostHTTPPort = 8080
+vhostHTTPSPort = 8443
+
+# Meterpreter callback: allow frpc to expose this port on the VPS.
+# Payload uses LHOST=VPS_IP LPORT=4444 → traffic hits VPS:4444 → frps forwards to your frpc → your listener.
+allowPorts = [
+  { single = 4444 }
+]
+
+# Auth: frpc must use the same token (set a strong token on real VPS)
+auth.method = "token"
+auth.token = "changeme"
+
+# Dashboard (optional)
+webServer.addr = "0.0.0.0"
+webServer.port = 7500
+webServer.user = "admin"
+webServer.password = "admin"

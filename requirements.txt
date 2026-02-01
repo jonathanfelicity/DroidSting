@@ -1,0 +1,2 @@
+# For run-on-target.py (run commands on target via Metasploit session)
+pymetasploit3>=1.0.0

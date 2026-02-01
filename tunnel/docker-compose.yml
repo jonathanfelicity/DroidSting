@@ -1,0 +1,8 @@
+services:
+  frps:
+    image: snowdreamtech/frps:latest
+    restart: always
+    network_mode: host
+    volumes:
+      - ./frps.toml:/etc/frp/frps.toml
+    container_name: frps

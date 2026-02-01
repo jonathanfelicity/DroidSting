@@ -1,0 +1,17 @@
+# frpc — FRP client (run on your lab machine)
+# Copy to frpc.toml and set serverAddr + auth.token to match your VPS frps.
+
+serverAddr = "YOUR_VPS_IP"
+serverPort = 7000
+
+auth.method = "token"
+auth.token = "changeme"
+
+# TCP proxy: VPS:4444 → localhost:4444 (your Metasploit listener)
+# Payloads use LHOST=VPS_IP LPORT=4444 so they connect to the VPS; frps forwards here.
+[[proxies]]
+name = "meterpreter"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 4444
+remotePort = 4444

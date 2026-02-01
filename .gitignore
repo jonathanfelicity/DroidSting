@@ -1,0 +1,25 @@
+# Lab artifacts — do not commit
+*.apk
+*.apk.idsig
+*.keystore
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Sensitive (if you ever add them)
+.env
+*.key
+*.keystore
+tunnel/frpc.toml
